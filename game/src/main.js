@@ -38,6 +38,8 @@ addEventListener('keydown', (event) => {
     act(state, { type: 'move', dx, dy });
   } else if (key === 'b' || key === 'B') act(state, { type: 'brace' });
   else if (key === 'f' || key === 'F') act(state, { type: 'throw' });
+  else if (key === 'g' || key === 'G') act(state, { type: 'shove' });
+  else if (key === 'q' || key === 'Q') act(state, { type: 'tonic' });
   else if (key === '.') act(state, { type: 'wait' });
   else return;
   draw();

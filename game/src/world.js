@@ -68,9 +68,9 @@ export function buildWorld(seed) {
     for (let x = 1; x < W - 1; x++) {
       if (tiles[y][x] !== '.' || safe.has(key(x, y))) continue;
       const region = regionAt(x, y);
-      if (region >= 3 && rng.chance(0.07)) tiles[y][x] = '*';
-      else if (region === 6 && rng.chance(0.05)) tiles[y][x] = '~';
-      else if (rng.chance(0.16)) tiles[y][x] = rng.pick(scatter);
+      if (region >= 3 && rng.chance(0.09)) tiles[y][x] = '*';
+      else if (region === 6 && rng.chance(0.06)) tiles[y][x] = '~';
+      else if (rng.chance(0.24)) tiles[y][x] = rng.pick(scatter);
     }
   }
 
@@ -115,7 +115,7 @@ export function buildWorld(seed) {
   place(4, 'stones', '3 throwing stones', -4, 2);
   place(6, 'food', 'Trail food (+6 HP)', 4, -2);
   place(8, 'food', 'Trail food (+6 HP)', -4, -2);
-  place(3, 'potion', 'Warm tonic (+10 HP)', 4, 2);
+  place(3, 'potion', 'Warm tonic (Q: +8 HP, full stamina)', 4, 2);
 
   const enemies = [];
   const kinds = ['wolf', 'goat', 'cultist', 'wraith'];

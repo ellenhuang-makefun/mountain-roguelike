@@ -14,13 +14,18 @@ gates danger: crampons for the icefall, rope for the cliff, lantern for the
 dark cave. Settling the quest brings a storm that changes the pass for the
 return journey. Death ends the run and reports its outcome.
 
-Ordinary encounters are the tactical core: every enemy telegraphs a lunge
-(!) aimed at the tile you stand on, so you choose to sidestep, brace for
-half damage, throw a stone to stun and interrupt, or trade a hit. Gear
-changes the best answer.
+Ordinary encounters are the tactical core. Each species telegraphs a
+different intent on marked tiles (!): the wolf lunges at your tile, the
+goat charges a line, the cultist spits a row, the wraith blinks beside
+you. The panel prices every answer before you commit: move off the marked
+tiles, brace for half damage, throw a stone to stun, shove the enemy into
+rock, ice or ford, drink a tonic, or trade the hit. Terrain, wind,
+stamina and gear change which answer is best: pine cover cuts damage,
+scree boosts stones, ice slides you an extra tile without crampons, ford
+water drains stamina without a rope, and stones fly farther downwind.
 
 Play locally: `node serve.ts`, then open http://localhost:8080
-Controls: WASD/arrows move and bump-attack, B brace, F throw stone, . wait,
-R new seed.
+Controls: WASD/arrows move and bump-attack, B brace, F throw stone,
+G shove, Q tonic, . wait, R new seed.
 
 Art credit: original ASCII art and code, no external assets.

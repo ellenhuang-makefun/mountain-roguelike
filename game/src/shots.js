@@ -18,21 +18,40 @@ export function shotState(name, seed) {
     state.log = [
       `Seed ${seed}. Quest: ${state.world.quest.title}.`,
       state.world.clue,
-      'Nine connected regions. Gear found in the pass gates the danger ahead.',
+      'Nine regions. Gear gates danger; terrain, wind and stamina price every fight.',
     ];
   } else if (name === 'encounter') {
     state.gear.crampons = true;
     teleport(state, 4);
+    const p = state.player;
+    p.hp = 11;
+    p.stamina = 2;
+    p.stones = 1;
+    // Stage terrain the choice turns on: pine cover northwest, ice east, scree south.
+    state.world.tiles[p.y - 1][p.x - 1] = 'T';
+    state.world.tiles[p.y - 1][p.x] = '.';
+    state.world.tiles[p.y][p.x + 1] = '*';
+    state.world.tiles[p.y + 1][p.x] = ',';
     const wolf = state.world.enemies.find((e) => e.kind === 'wolf') ?? state.world.enemies[0];
-    wolf.x = state.player.x + 2;
-    wolf.y = state.player.y;
+    wolf.x = p.x - 2;
+    wolf.y = p.y;
     wolf.windup = 1;
-    wolf.lungeX = state.player.x;
-    wolf.lungeY = state.player.y;
+    wolf.lungeX = p.x;
+    wolf.lungeY = p.y;
+    const goat = state.world.enemies.find((e) => e.kind === 'goat' && e !== wolf);
+    if (goat) {
+      goat.x = p.x;
+      goat.y = p.y + 3;
+      goat.windup = 1;
+      goat.dirX = 0;
+      goat.dirY = -1;
+      goat.lungeX = p.x;
+      goat.lungeY = p.y;
+    }
     state.log = [
-      'Pass Wolf crouches: lunge next turn (!).',
-      'Real choice: sidestep, brace (B) for half damage, throw a stone (F) to stun, or trade a hit.',
-      'Gear matters: crampons grip the ice, rope blunts goats, lantern burns wraiths.',
+      'Two intents marked ! : wolf lunges your tile, goat charges your column.',
+      'Pine cover is northwest; ice east slides you on; scree south boosts stones.',
+      'Move, brace, stone, shove, tonic, or trade: the panel prices every answer.',
     ];
   } else if (name === 'return') {
     state.gear = { crampons: true, rope: true, lantern: true };
